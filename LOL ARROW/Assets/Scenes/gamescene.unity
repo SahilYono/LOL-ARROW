@@ -488,7 +488,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97e52308749adea4d8f0397a0dff05f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  maxLives: 3
+  maxLives: 1
   hearts:
   - {fileID: 1386216874}
   - {fileID: 1671781057}
