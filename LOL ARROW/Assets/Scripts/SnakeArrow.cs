@@ -158,6 +158,7 @@ public class SnakeArrow : MonoBehaviour
     {
         if (isMoving || isDestroyed)
         {
+            isMoving=true;
             Debug.Log("Arrow already moving or destroyed");
             return;
         }
