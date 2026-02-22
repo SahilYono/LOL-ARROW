@@ -47,8 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SnakeArrow
   bodyPath: []
   arrowColor: {r: 0, g: 0, b: 1, a: 1}
-  bodyWidth: 0.1
-  headSize: 0.5
+  bodyWidth: 0.15
+  headSize: 0.75
   headDirection: 0
 --- !u!61 &5339971942181798733
 BoxCollider2D:
