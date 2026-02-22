@@ -158,7 +158,6 @@ public class SnakeArrow : MonoBehaviour
     {
         if (isMoving || isDestroyed)
         {
-            isMoving=true;
             Debug.Log("Arrow already moving or destroyed");
             return;
         }
@@ -237,7 +236,7 @@ public class SnakeArrow : MonoBehaviour
         Vector2Int moveDir = GetDirectionVector();
         Vector3 moveDirWorld = new Vector3(moveDir.x, moveDir.y, 0) * gridManager.cellSize;
 
-        float moveSpeed = 8f; // Steps per second
+        float moveSpeed = 15f; // Steps per second
         int totalSteps = bodyPath.Count + 6;
 
         for (int step = 0; step < totalSteps; step++)
