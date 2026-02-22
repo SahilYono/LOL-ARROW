@@ -16,82 +16,30 @@ MonoBehaviour:
     levelNumber: 1
     arrows:
     - path:
-      - {x: 1, y: 1}
-      - {x: 1, y: 2}
-      - {x: 1, y: 3}
-      - {x: 1, y: 4}
-      - {x: 1, y: 5}
-      - {x: 1, y: 6}
-      - {x: 1, y: 7}
-      - {x: 1, y: 8}
-      color: {r: 0.35309958, g: 0.35309958, b: 0.35309958, a: 1}
-      headDirection: 0
-    - path:
-      - {x: 3, y: 8}
-      - {x: 3, y: 7}
-      - {x: 3, y: 6}
-      - {x: 3, y: 5}
-      - {x: 3, y: 4}
       - {x: 3, y: 3}
-      - {x: 3, y: 2}
-      - {x: 3, y: 1}
+      - {x: 3, y: 4}
+      - {x: 3, y: 5}
+      - {x: 3, y: 6}
       color: {r: 1, g: 1, b: 1, a: 1}
-      headDirection: 2
-    - path:
-      - {x: 5, y: 1}
-      - {x: 5, y: 2}
-      - {x: 5, y: 3}
-      - {x: 5, y: 4}
-      - {x: 5, y: 5}
-      - {x: 5, y: 6}
-      - {x: 5, y: 7}
-      - {x: 5, y: 8}
-      color: {r: 0.35686275, g: 0.35686275, b: 0.35686275, a: 1}
       headDirection: 0
-    - path:
-      - {x: 7, y: 8}
-      - {x: 7, y: 7}
-      - {x: 7, y: 6}
-      - {x: 7, y: 5}
-      - {x: 7, y: 4}
-      - {x: 7, y: 3}
-      - {x: 7, y: 2}
-      - {x: 7, y: 1}
-      color: {r: 1, g: 1, b: 1, a: 1}
-      headDirection: 2
-    - path:
-      - {x: 2, y: 6}
-      - {x: 2, y: 7}
-      - {x: 2, y: 8}
-      color: {r: 0.39218324, g: 0.85216194, b: 1, a: 1}
-      headDirection: 0
-    - path:
-      - {x: 2, y: 3}
-      - {x: 2, y: 2}
-      - {x: 2, y: 1}
-      color: {r: 0.39218324, g: 0.85216194, b: 1, a: 1}
-      headDirection: 2
-    - path:
-      - {x: 4, y: 3}
-      - {x: 4, y: 2}
-      - {x: 4, y: 1}
-      color: {r: 0.39218324, g: 0.85216194, b: 1, a: 1}
-      headDirection: 2
     - path:
       - {x: 6, y: 3}
-      - {x: 6, y: 2}
-      - {x: 6, y: 1}
-      color: {r: 0.39218324, g: 0.85216194, b: 1, a: 1}
-      headDirection: 2
+      - {x: 6, y: 4}
+      - {x: 6, y: 5}
+      - {x: 6, y: 6}
+      color: {r: 1, g: 1, b: 1, a: 1}
+      headDirection: 0
     - path:
       - {x: 4, y: 6}
-      - {x: 4, y: 7}
-      - {x: 4, y: 8}
-      color: {r: 0.39218324, g: 0.85216194, b: 1, a: 1}
-      headDirection: 0
+      - {x: 4, y: 5}
+      - {x: 4, y: 4}
+      - {x: 4, y: 3}
+      color: {r: 0, g: 0, b: 0, a: 1}
+      headDirection: 2
     - path:
-      - {x: 6, y: 6}
-      - {x: 6, y: 7}
-      - {x: 6, y: 8}
-      color: {r: 0.39218324, g: 0.85216194, b: 1, a: 1}
-      headDirection: 0
+      - {x: 5, y: 6}
+      - {x: 5, y: 5}
+      - {x: 5, y: 4}
+      - {x: 5, y: 3}
+      color: {r: 0, g: 0, b: 0, a: 1}
+      headDirection: 2
