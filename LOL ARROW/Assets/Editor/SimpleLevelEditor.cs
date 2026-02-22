@@ -7,7 +7,7 @@ public class SimpleLevelEditor : EditorWindow
 {
     private int gridWidth = 10;
     private int gridHeight = 10;
-    private float cellSize = 40f; // Editor cell size
+    private float cellSize = 20f; // Editor cell size
 
     private List<ArrowData> currentArrows = new List<ArrowData>();
     private ArrowData currentArrow = null;
