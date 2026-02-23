@@ -450,7 +450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a33111968d8c1cd4ea956bcf6ac66b41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  currentLevel: 3
+  currentLevel: 2
   levelAssets:
   - {fileID: 11400000, guid: ba2de86f2324a874db9d7e87a88c6cee, type: 2}
   - {fileID: 11400000, guid: 012a3cc57d256c24089ad97766acba28, type: 2}
@@ -488,7 +488,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97e52308749adea4d8f0397a0dff05f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  maxLives: 1
+  maxLives: 3
   hearts:
   - {fileID: 1386216874}
   - {fileID: 1671781057}
