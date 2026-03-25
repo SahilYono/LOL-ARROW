@@ -450,11 +450,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a33111968d8c1cd4ea956bcf6ac66b41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  currentLevel: 2
+  currentLevel: 4
   levelAssets:
   - {fileID: 11400000, guid: ba2de86f2324a874db9d7e87a88c6cee, type: 2}
   - {fileID: 11400000, guid: 012a3cc57d256c24089ad97766acba28, type: 2}
   - {fileID: 11400000, guid: ba06f55fe7bec124eb54218a4570d8ee, type: 2}
+  - {fileID: 11400000, guid: c68927b02d5e6a848a0901c2fea40b45, type: 2}
   snakeArrowPrefab: {fileID: 8645621396061687055, guid: eec80c6f4ba9fcc4ca84196f32e2e0b8, type: 3}
 --- !u!114 &128695728
 MonoBehaviour:
