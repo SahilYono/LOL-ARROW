@@ -1,134 +1,127 @@
+using System.Collections.Generic;
+using Core;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    [Header("References")]
+    public LevelGenerator levelGenerator;
+
+    [Header("Game Settings")]
     public int maxLives = 3;
     private int currentLives;
+    private int currentLevel = 1;
 
-    public GameObject[] hearts;
-    public GameObject winPanel;
-    public GameObject losePanel;
-    public GameObject homeConfirmPanel;
+    [Header("UI References")]
+    public GameObject winScreen;
+    public GameObject gameOverScreen;
+    public List<Image> heartIcons;
+    public TextMeshProUGUI levelText;
 
-    private GridManager gridManager;
-    private LevelManager levelManager;
-    private AdManager adManager;
+    private readonly List<Arrow> activeArrows = new List<Arrow>();
+    public bool IsGameplayActive { get; private set; } = true;
 
-    private int totalArrows;
-    private int clearedArrows;
+    private const string LEVEL_KEY = "ArrowOut_CurrentLevel";
 
-    void Start()
+    private void Start()
     {
-        gridManager = FindObjectOfType<GridManager>();
-        levelManager = FindObjectOfType<LevelManager>();
-        adManager = FindObjectOfType<AdManager>();
-
-        currentLives = maxLives;
-        UpdateLivesUI();
-
-        winPanel.SetActive(false);
-        losePanel.SetActive(false);
-        homeConfirmPanel.SetActive(false);
-
+        currentLevel = PlayerPrefs.GetInt(LEVEL_KEY, 1);
         StartLevel();
     }
 
-    void StartLevel()
+    public void StartLevel()
     {
+        IsGameplayActive = true;
         currentLives = maxLives;
-        clearedArrows = 0;
+        activeArrows.Clear();
+
         UpdateLivesUI();
+        UpdateLevelUI();
 
-        // Load level
-        levelManager.LoadCurrentLevel();
+        if (winScreen) winScreen.SetActive(false);
+        if (gameOverScreen) gameOverScreen.SetActive(false);
 
-        // Wait a frame for arrows to register, then count them
-        Invoke("CountArrows", 0.1f);
-    }
-
-    void CountArrows()
-    {
-        totalArrows = gridManager.GetArrowCount();
-        Debug.Log($"Level started with {totalArrows} arrows");
-    }
-
-    public void ArrowCleared()
-    {
-        clearedArrows++;
-        Debug.Log($"Arrow cleared! {clearedArrows}/{totalArrows}");
-
-        // Check win condition
-        if (clearedArrows >= totalArrows)
+        if (levelGenerator != null)
         {
-            Debug.Log("All arrows cleared - YOU WIN!");
-            Invoke("ShowWinScreen", 0.5f);
+            levelGenerator.GenerateSolvableLevel();
         }
     }
 
-    public void LoseLife()
+    public void RegisterArrow(Arrow arrow)
     {
+        if (!activeArrows.Contains(arrow))
+        {
+            activeArrows.Add(arrow);
+        }
+    }
+
+    public void OnWrongMove()
+    {
+        if (!IsGameplayActive) return;
+
         currentLives--;
         UpdateLivesUI();
-        Debug.Log($"Lost life! Remaining: {currentLives}");
 
         if (currentLives <= 0)
         {
-            Debug.Log("No lives left - GAME OVER");
-            Invoke("ShowLoseScreen", 0.5f);
+            TriggerGameOver();
         }
     }
 
-    void UpdateLivesUI()
+    public void OnArrowRemoved(Arrow arrow)
     {
-        for (int i = 0; i < hearts.Length; i++)
+        activeArrows.Remove(arrow);
+
+        if (activeArrows.Count == 0 && IsGameplayActive)
         {
-            hearts[i].SetActive(i < currentLives);
+            TriggerWin();
         }
     }
 
-    void ShowWinScreen()
+    private void UpdateLivesUI()
     {
-        
-        if (adManager != null) adManager.ShowRewardedAd();
-        winPanel.SetActive(true);
+        for (int i = 0; i < heartIcons.Count; i++)
+        {
+            if (heartIcons[i] == null) continue;
+            heartIcons[i].color = i < currentLives ? Color.red : new Color(1f, 1f, 1f, 0.3f);
+        }
     }
 
-    void ShowLoseScreen()
+    private void UpdateLevelUI()
     {
-        
-        if (adManager != null) adManager.ShowRewardedAd();
-        losePanel.SetActive(true);
+        if (levelText != null)
+        {
+            levelText.text = $"Level {currentLevel}";
+        }
     }
 
-    public void NextLevel()
+    private void TriggerWin()
     {
-        winPanel.SetActive(false);
-        levelManager.NextLevel();
-        gridManager.ClearAllArrows();
+        IsGameplayActive = false;
+        if (winScreen) winScreen.SetActive(true);
+        AudioManager.Instance.PlayWinSound();
+    }
+
+    private void TriggerGameOver()
+    {
+        IsGameplayActive = false;
+        if (gameOverScreen) gameOverScreen.SetActive(true);
+        AudioManager.Instance.PlayLoseSound();
+    }
+
+    public void RestartLevel()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void LoadNextLevel()
+    {
+        currentLevel++;
+        PlayerPrefs.SetInt(LEVEL_KEY, currentLevel);
+        PlayerPrefs.Save();
         StartLevel();
-    }
-
-    public void RetryLevel()
-    {
-        losePanel.SetActive(false);
-        gridManager.ClearAllArrows();
-        StartLevel();
-    }
-
-    public void ShowHomeConfirmPanel()
-    {
-        homeConfirmPanel.SetActive(true);
-    }
-
-    public void ConfirmGoHome()
-    {
-        SceneManager.LoadScene("MainMenu");
-    }
-
-    public void CancelGoHome()
-    {
-        homeConfirmPanel.SetActive(false);
     }
 }
