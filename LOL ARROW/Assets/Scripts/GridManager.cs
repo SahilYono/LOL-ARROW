@@ -12,18 +12,52 @@ public class GridManager : MonoBehaviour
     private Arrow[,] grid;
     private Vector2 originOffset;
 
-    public void InitializeGrid(int gridWidth, int gridHeight, float spacing)
+    [Header("Visuals")]
+    public GameObject baseTilePrefab; // Optional subtle dark square sprite for the shape silhouette
+
+    private bool[,] validMask;
+    private readonly List<GameObject> spawnedTiles = new List<GameObject>();
+
+    public void InitializeGrid(int gridWidth, int gridHeight, float spacing, bool[,] mask = null)
     {
         width = gridWidth;
         height = gridHeight;
         cellSize = spacing;
         grid = new Arrow[width, height];
+        validMask = mask;
 
-        // Center the grid around (0, 0)
         originOffset = new Vector2(
             -(width - 1) * cellSize * 0.5f,
             -(height - 1) * cellSize * 0.5f
         );
+
+        SpawnBaseTiles();
+    }
+
+    public bool IsValidPlayableCell(Vector2Int cell)
+    {
+        if (!IsInsideGrid(cell)) return false;
+        return validMask == null || validMask[cell.x, cell.y];
+    }
+
+    private void SpawnBaseTiles()
+    {
+        foreach (var t in spawnedTiles) Destroy(t);
+        spawnedTiles.Clear();
+
+        if (baseTilePrefab == null) return;
+
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                Vector2Int cell = new Vector2Int(x, y);
+                if (!IsValidPlayableCell(cell)) continue;
+
+                GameObject tile = Instantiate(baseTilePrefab, GridToWorld(cell), Quaternion.identity, transform);
+                spawnedTiles.Add(tile);
+            }
+        }
     }
 
     public bool IsInsideGrid(Vector2Int cell)

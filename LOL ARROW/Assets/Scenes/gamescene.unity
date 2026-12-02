@@ -535,6 +535,7 @@ MonoBehaviour:
   width: 5
   height: 7
   cellSize: 0.5
+  baseTilePrefab: {fileID: 0}
 --- !u!4 &224656597
 Transform:
   m_ObjectHideFlags: 0
@@ -3771,12 +3772,14 @@ MonoBehaviour:
   gridManager: {fileID: 224656596}
   gameManager: {fileID: 128695729}
   arrowPrefab: {fileID: 2539118991198172799, guid: 9e3c6562f4601a048a1758d2caea700f, type: 3}
-  gridWidth: 9
-  gridHeight: 16
-  spacing: 0.6
+  gridWidth: 12
+  gridHeight: 12
+  spacing: 0.3
   difficultyLevel: 10
-  minTailSegments: 2
-  maxTailSegments: 10
+  minTailSegments: 3
+  maxTailSegments: 15
+  availableShapes:
+  - {fileID: 11400000, guid: a3230d8bfda126947868be92fd51db34, type: 2}
 --- !u!4 &1763185265
 Transform:
   m_ObjectHideFlags: 0

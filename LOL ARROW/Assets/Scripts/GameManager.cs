@@ -46,7 +46,7 @@ public class GameManager : MonoBehaviour
 
         if (levelGenerator != null)
         {
-            levelGenerator.GenerateSolvableLevel();
+            levelGenerator.GenerateSolvableLevel(currentLevel);
         }
     }
 

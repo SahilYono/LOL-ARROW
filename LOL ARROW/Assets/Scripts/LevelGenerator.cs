@@ -18,20 +18,32 @@ public class LevelGenerator : MonoBehaviour
     public int minTailSegments = 1;
     public int maxTailSegments = 3;
 
+    [Header("Shapes")]
+    public List<LevelShapeData> availableShapes;
+
     private struct ArrowBlueprint
     {
         public List<Vector2Int> cells;
         public Arrow.Direction direction;
     }
 
-    public void GenerateSolvableLevel()
+    public void GenerateSolvableLevel(int levelNumber = 1)
     {
         ClearExistingArrows();
-        gridManager.InitializeGrid(gridWidth, gridHeight, spacing);
 
-        List<ArrowBlueprint> validBlueprints = BuildGuaranteedSolvableLayout();
+        bool[,] validMask = null;
 
-        // Spawn the verified arrows
+        if (availableShapes != null && availableShapes.Count > 0)
+        {
+            // Cycle through shapes based on level number (or pick Random.Range)
+            LevelShapeData selectedShape = availableShapes[(levelNumber - 1) % availableShapes.Count];
+            validMask = selectedShape.GetValidMask(out gridWidth, out gridHeight);
+        }
+
+        gridManager.InitializeGrid(gridWidth, gridHeight, spacing, validMask);
+
+        List<ArrowBlueprint> validBlueprints = BuildGuaranteedSolvableLayout(validMask);
+
         foreach (var bp in validBlueprints)
         {
             GameObject arrowObj = Instantiate(arrowPrefab, transform);
@@ -43,25 +55,42 @@ public class LevelGenerator : MonoBehaviour
         }
     }
 
-    private List<ArrowBlueprint> BuildGuaranteedSolvableLayout()
+    private List<ArrowBlueprint> BuildGuaranteedSolvableLayout(bool[,] validMask)
     {
         bool[,] occupied = new bool[gridWidth, gridHeight];
         List<ArrowBlueprint> blueprints = new List<ArrowBlueprint>();
+        List<Vector2Int> allCells = new List<Vector2Int>();
 
-        // Normalize difficulty from 1..10 to 0.0..1.0
+        for (int x = 0; x < gridWidth; x++)
+        {
+            for (int y = 0; y < gridHeight; y++)
+            {
+                bool isValid = validMask == null || validMask[x, y];
+                if (isValid)
+                {
+                    allCells.Add(new Vector2Int(x, y));
+                }
+                else
+                {
+                    // Block out void cells so snakes never spawn or grow into them
+                    occupied[x, y] = true;
+                }
+            }
+        }
+
         float t = Mathf.InverseLerp(1f, 10f, difficultyLevel);
 
-        int totalCells = gridWidth * gridHeight;
-        float fillRatio = Mathf.Lerp(0.18f, 0.45f, t);
-        int targetCount = Mathf.Max(4, Mathf.RoundToInt(totalCells * fillRatio));
+        // Use valid cell count instead of gridWidth * gridHeight so shapes pack properly
+        int validCellCount = allCells.Count;
+        float fillRatio = Mathf.Lerp(0.35f, 0.70f, t);
+        int targetCount = Mathf.Max(4, Mathf.RoundToInt(validCellCount * fillRatio));
         int dynamicMaxTail = Mathf.RoundToInt(Mathf.Lerp(minTailSegments + 1, maxTailSegments + 2, t));
 
-        List<Vector2Int> allCells = new List<Vector2Int>();
+
         for (int x = 0; x < gridWidth; x++)
             for (int y = 0; y < gridHeight; y++)
                 allCells.Add(new Vector2Int(x, y));
 
-        // Do 2 passes over the grid so high difficulties pack tightly without deadlocks
         for (int pass = 0; pass < 2; pass++)
         {
             SortCellsCenterOut(allCells);
