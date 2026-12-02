@@ -265,6 +265,7 @@ GameObject:
   - component: {fileID: 127640065}
   - component: {fileID: 127640068}
   - component: {fileID: 127640069}
+  - component: {fileID: 127640070}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -289,8 +290,8 @@ Camera:
   m_GameObject: {fileID: 127640064}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 2
-  m_BackGroundColor: {r: 1, g: 1, b: 1, a: 0}
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.96862745, g: 0.7647059, b: 0.6745098, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -406,6 +407,39 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_MaxRayIntersections: 0
+--- !u!114 &127640070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 127640064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 954a8d62614a5e54eb2057e9211cfe71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProceduralPeachBlossomBackdrop
+  targetCamera: {fileID: 127640066}
+  distanceFromCamera: 10
+  topWhiteColor: {r: 0.995, g: 0.985, b: 0.975, a: 1}
+  upperIvoryColor: {r: 0.995, g: 0.945, b: 0.895, a: 1}
+  lowerPeachColor: {r: 0.99, g: 0.855, b: 0.765, a: 1}
+  bottomBlushPeachColor: {r: 0.97, g: 0.765, b: 0.675, a: 1}
+  blossomCount: 180
+  fullFlowerRatio: 0.55
+  softBlushTint: {r: 1, g: 0.92, b: 0.95, a: 1}
+  sakuraPinkTint: {r: 1, g: 0.76, b: 0.85, a: 1}
+  deepCoralRoseTint: {r: 0.98, g: 0.62, b: 0.74, a: 1}
+  minFallSpeed: 0.42
+  maxFallSpeed: 1.4
+  swayAmplitude: 0.6
+  swayFrequency: 0.95
+  breezeWindSpeed: -0.2
+  minSpinSpeed: 25
+  maxSpinSpeed: 90
+  flutterSpeed: 2.1
+  minBlossomSize: 0.34
+  maxBlossomSize: 0.78
 --- !u!1 &128695725
 GameObject:
   m_ObjectHideFlags: 0
@@ -416,8 +450,6 @@ GameObject:
   m_Component:
   - component: {fileID: 128695730}
   - component: {fileID: 128695729}
-  - component: {fileID: 128695728}
-  - component: {fileID: 128695727}
   - component: {fileID: 128695726}
   m_Layer: 0
   m_Name: GameManager
@@ -438,45 +470,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9e1651b50a8bd746adc7a886aa9a8b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdManager
---- !u!114 &128695727
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 128695725}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a33111968d8c1cd4ea956bcf6ac66b41, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  currentLevel: 4
-  levelAssets:
-  - {fileID: 11400000, guid: ba2de86f2324a874db9d7e87a88c6cee, type: 2}
-  - {fileID: 11400000, guid: 012a3cc57d256c24089ad97766acba28, type: 2}
-  - {fileID: 11400000, guid: ba06f55fe7bec124eb54218a4570d8ee, type: 2}
-  - {fileID: 11400000, guid: c68927b02d5e6a848a0901c2fea40b45, type: 2}
-  snakeArrowPrefab: {fileID: 8645621396061687055, guid: eec80c6f4ba9fcc4ca84196f32e2e0b8, type: 3}
---- !u!114 &128695728
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 128695725}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a589380ee9702446af0a88f0d6b2e87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GridManager
-  gridWidth: 10
-  gridHeight: 10
-  cellSize: 0.5
-  snakeArrowPrefab: {fileID: 8645621396061687055, guid: eec80c6f4ba9fcc4ca84196f32e2e0b8, type: 3}
-  dotPrefab: {fileID: 1410400151010498069, guid: 3d57a7b10f8bc144197f3b6cd98a5d3d, type: 3}
-  arrowsParent: {fileID: 1752339854}
-  dotsParent: {fileID: 916892951}
-  gridLinesParent: {fileID: 352184645}
 --- !u!114 &128695729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -489,14 +482,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97e52308749adea4d8f0397a0dff05f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  levelGenerator: {fileID: 1763185264}
   maxLives: 3
-  hearts:
-  - {fileID: 1386216874}
-  - {fileID: 1671781057}
-  - {fileID: 1486224455}
-  winPanel: {fileID: 1089961053}
-  losePanel: {fileID: 1006431357}
-  homeConfirmPanel: {fileID: 350050550}
+  winScreen: {fileID: 1089961053}
+  gameOverScreen: {fileID: 1006431357}
+  heartIcons: []
+  levelText: {fileID: 1432312159}
 --- !u!4 &128695730
 Transform:
   m_ObjectHideFlags: 0
@@ -507,6 +498,53 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &224656595
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 224656597}
+  - component: {fileID: 224656596}
+  m_Layer: 0
+  m_Name: GridManager'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &224656596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224656595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a589380ee9702446af0a88f0d6b2e87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridManager
+  width: 5
+  height: 7
+  cellSize: 0.5
+--- !u!4 &224656597
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224656595}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 540, y: 800, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1900,7 +1938,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1432312158}
   - {fileID: 1128502846}
   - {fileID: 455905419}
   - {fileID: 1255751134}
@@ -2921,7 +2958,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 128695728}
+      - m_Target: {fileID: 224656596}
         m_TargetAssemblyTypeName: GridManager, Assembly-CSharp
         m_MethodName: ToggleGridLines
         m_Mode: 1
@@ -3264,7 +3301,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1432312158
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3277,7 +3314,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1089961054}
+  m_Father: {fileID: 1790588470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
@@ -3702,6 +3739,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 854465532}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1763185263
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1763185265}
+  - component: {fileID: 1763185264}
+  m_Layer: 0
+  m_Name: LevelManager (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1763185264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763185263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d06d743c55249ae428d0da2ccad1c578, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelGenerator
+  gridManager: {fileID: 224656596}
+  gameManager: {fileID: 128695729}
+  arrowPrefab: {fileID: 2539118991198172799, guid: 9e3c6562f4601a048a1758d2caea700f, type: 3}
+  gridWidth: 9
+  gridHeight: 16
+  spacing: 0.6
+  difficultyLevel: 10
+  minTailSegments: 2
+  maxTailSegments: 10
+--- !u!4 &1763185265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763185263}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1790588466
 GameObject:
   m_ObjectHideFlags: 0
@@ -3803,6 +3893,7 @@ RectTransform:
   - {fileID: 1089961054}
   - {fileID: 1006431358}
   - {fileID: 350050551}
+  - {fileID: 1432312158}
   - {fileID: 796693780}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4382,3 +4473,5 @@ SceneRoots:
   - {fileID: 393449869}
   - {fileID: 854465532}
   - {fileID: 128695730}
+  - {fileID: 224656597}
+  - {fileID: 1763185265}
