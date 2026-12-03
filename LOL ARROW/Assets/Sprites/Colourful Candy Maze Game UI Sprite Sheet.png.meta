@@ -1,0 +1,1259 @@
+fileFormatVersion: 2
+guid: 6298027b7317a1b4da092323ccfafbc5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7571779306783256862
+    second: Colourful Candy Maze Game UI Sprite Sheet_0
+  - first:
+      213: -8113092495680162510
+    second: Colourful Candy Maze Game UI Sprite Sheet_1
+  - first:
+      213: 7257375110999680422
+    second: Colourful Candy Maze Game UI Sprite Sheet_2
+  - first:
+      213: 5816909772136948633
+    second: Colourful Candy Maze Game UI Sprite Sheet_3
+  - first:
+      213: 1443521170517105152
+    second: Colourful Candy Maze Game UI Sprite Sheet_4
+  - first:
+      213: 4242603322641643083
+    second: Colourful Candy Maze Game UI Sprite Sheet_5
+  - first:
+      213: 3548633230040125671
+    second: Colourful Candy Maze Game UI Sprite Sheet_6
+  - first:
+      213: 4564789365706847208
+    second: Colourful Candy Maze Game UI Sprite Sheet_7
+  - first:
+      213: 5244178521285406820
+    second: Colourful Candy Maze Game UI Sprite Sheet_8
+  - first:
+      213: -2943770155447021739
+    second: Colourful Candy Maze Game UI Sprite Sheet_9
+  - first:
+      213: 7856142136734238946
+    second: Colourful Candy Maze Game UI Sprite Sheet_10
+  - first:
+      213: 3030250172816219365
+    second: Colourful Candy Maze Game UI Sprite Sheet_11
+  - first:
+      213: 120889257769630111
+    second: Colourful Candy Maze Game UI Sprite Sheet_12
+  - first:
+      213: 2582121536181482551
+    second: Colourful Candy Maze Game UI Sprite Sheet_13
+  - first:
+      213: 1552669771288091001
+    second: Colourful Candy Maze Game UI Sprite Sheet_14
+  - first:
+      213: -6134325088140926959
+    second: Colourful Candy Maze Game UI Sprite Sheet_15
+  - first:
+      213: -2692716688532890505
+    second: Colourful Candy Maze Game UI Sprite Sheet_16
+  - first:
+      213: -2470294057977945551
+    second: Colourful Candy Maze Game UI Sprite Sheet_17
+  - first:
+      213: 3011510081645585871
+    second: Colourful Candy Maze Game UI Sprite Sheet_18
+  - first:
+      213: -2244865446844743012
+    second: Colourful Candy Maze Game UI Sprite Sheet_19
+  - first:
+      213: 3200156932074101012
+    second: Colourful Candy Maze Game UI Sprite Sheet_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 872
+        width: 295
+        height: 102
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eec78566d2abe690800000000000000
+      internalID: -7571779306783256862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 873
+        width: 286
+        height: 101
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 235b8153c51886f80800000000000000
+      internalID: -8113092495680162510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 771
+        width: 117
+        height: 101
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5a5e4563067b460800000000000000
+      internalID: 7257375110999680422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 891
+        width: 118
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993a8b25e90d9b050800000000000000
+      internalID: 5816909772136948633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 882
+        width: 110
+        height: 110
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a9d624bda680410800000000000000
+      internalID: 1443521170517105152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 883
+        width: 110
+        height: 109
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4672f06e31c0ea30800000000000000
+      internalID: 4242603322641643083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 659
+        width: 109
+        height: 91
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e050ba0f174f3130800000000000000
+      internalID: 3548633230040125671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 736
+        width: 111
+        height: 117
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3ff692eb3695f30800000000000000
+      internalID: 4564789365706847208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 502
+        width: 147
+        height: 145
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46033fb849017c840800000000000000
+      internalID: 5244178521285406820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 537
+        width: 174
+        height: 93
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f0f20f3a0a527d0800000000000000
+      internalID: -2943770155447021739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 537
+        width: 179
+        height: 94
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8c50556af960d60800000000000000
+      internalID: 7856142136734238946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 176
+        width: 432
+        height: 193
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ecd64b2a7c9d0a20800000000000000
+      internalID: 3030250172816219365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 385
+        width: 117
+        height: 122
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f99f482b32c7da100800000000000000
+      internalID: 120889257769630111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 383
+        width: 146
+        height: 130
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110e79855df7edaa0800000000000000
+      internalID: -6134325088140926959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 11
+        width: 68
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c1b3b307c81aad0800000000000000
+      internalID: -2692716688532890505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 537
+        width: 182
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 132677774a0c7bdd0800000000000000
+      internalID: -2470294057977945551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 98
+        width: 279
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92454815c2a8d0e0800000000000000
+      internalID: -2244865446844743012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 4
+        width: 77
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419d7c946cd396c20800000000000000
+      internalID: 3200156932074101012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 11
+        width: 68
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c669588cf1ea55248be9f45e4e57610d
+      internalID: 1675463255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 11
+        width: 68
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3c64d7fd6b376842a895e029516a952
+      internalID: -1565849907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 766
+        width: 287
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90075e19a8b12fe4ebe82ae07325455c
+      internalID: -1733013154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 768
+        width: 292
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bbff3f1e2764b246ab0679e3c22314e
+      internalID: -2024356547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 667
+        width: 302
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f394ee78e9450c24bb5249288453402f
+      internalID: 578983810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 384
+        width: 103
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed950eabccfa75b40824243fd33df35e
+      internalID: -2011623257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 502
+        width: 145
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 201c0e88fa04cc84299908819b13b388
+      internalID: -1981267202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 501
+        width: 147
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06116cb5cc1005a4eb674bec794f4e23
+      internalID: -583067891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 500
+        width: 150
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 543db0789f82e934c80f4908e3504652
+      internalID: 1744563258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 190
+        width: 188
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96fba3227173e72468ff458cba7ba65c
+      internalID: 91169799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 176
+        width: 311
+        height: 208
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87dd406971e78434297d3cecd9632cbb
+      internalID: -1283368576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 385
+        width: 95
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09ea20efab98f884081cec156de0adf6
+      internalID: 144534572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 390
+        width: 106
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e1b7868ad1d93b40bc595f20d0916f2
+      internalID: 240509679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 390
+        width: 110
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce70145d8f47bfd41bac975ffc743f10
+      internalID: -2112454258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 391
+        width: 120
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a54d2c9ae28a3b248b73c057ce9d1f39
+      internalID: -917242808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 4
+        width: 77
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab2dca0c1efc9324f96ef369060461bd
+      internalID: 598260520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 9
+        width: 76
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3e1de2eee5e6f143a632e29968c3b92
+      internalID: -1874807537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 82
+        width: 144
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd8fb557b097358428ff96cf30dece20
+      internalID: -1604790234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 82
+        width: 135
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0b3d62430e9cc64781e5d16b1812c03
+      internalID: -1289378108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_43
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 74
+        width: 92
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51c8e07e882001a459c8f083774e19a8
+      internalID: -1704470425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_44
+      rect:
+        serializedVersion: 2
+        x: 1298
+        y: 65
+        width: 99
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 173aaaf0e050d7740b8a6cb1a473a970
+      internalID: -849178703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_45
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 60
+        width: 85
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e2b1e4010fcf6d4995ee57240672a2a
+      internalID: -2140733770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_46
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 172
+        width: 432
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cfd9f32e288dbc418a1f8d9f7f4a092
+      internalID: 1489623055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_47
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 261
+        width: 444
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13021884d229c194ab2230d874cb5a13
+      internalID: 1342668389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_48
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 538
+        width: 177
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8deb7627351d7b48b50f469ce9a389e
+      internalID: 586998343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_49
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 883
+        width: 104
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 822ca61718b38cf44b2c31f4e09c6594
+      internalID: -1219987133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_50
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 736
+        width: 111
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35e6bf2d8fd3e284f89524f8666e8ad2
+      internalID: -407493382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Colourful Candy Maze Game UI Sprite Sheet_51
+      rect:
+        serializedVersion: 2
+        x: 1402
+        y: 736
+        width: 109
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 742537978a98aae4eb60f37b7e5a6e53
+      internalID: 650806898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8e477fbe84091d94ea26e405ea6896bf
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Colourful Candy Maze Game UI Sprite Sheet_0: -7571779306783256862
+      Colourful Candy Maze Game UI Sprite Sheet_1: -8113092495680162510
+      Colourful Candy Maze Game UI Sprite Sheet_10: 7856142136734238946
+      Colourful Candy Maze Game UI Sprite Sheet_11: 3030250172816219365
+      Colourful Candy Maze Game UI Sprite Sheet_12: 120889257769630111
+      Colourful Candy Maze Game UI Sprite Sheet_13: 2582121536181482551
+      Colourful Candy Maze Game UI Sprite Sheet_14: 1552669771288091001
+      Colourful Candy Maze Game UI Sprite Sheet_15: -6134325088140926959
+      Colourful Candy Maze Game UI Sprite Sheet_16: -2692716688532890505
+      Colourful Candy Maze Game UI Sprite Sheet_17: -2470294057977945551
+      Colourful Candy Maze Game UI Sprite Sheet_18: 3011510081645585871
+      Colourful Candy Maze Game UI Sprite Sheet_19: -2244865446844743012
+      Colourful Candy Maze Game UI Sprite Sheet_2: 7257375110999680422
+      Colourful Candy Maze Game UI Sprite Sheet_20: 3200156932074101012
+      Colourful Candy Maze Game UI Sprite Sheet_21: 1675463255
+      Colourful Candy Maze Game UI Sprite Sheet_22: -1565849907
+      Colourful Candy Maze Game UI Sprite Sheet_23: -408523217
+      Colourful Candy Maze Game UI Sprite Sheet_24: -1733013154
+      Colourful Candy Maze Game UI Sprite Sheet_25: -2024356547
+      Colourful Candy Maze Game UI Sprite Sheet_26: 578983810
+      Colourful Candy Maze Game UI Sprite Sheet_27: -2011623257
+      Colourful Candy Maze Game UI Sprite Sheet_28: -1981267202
+      Colourful Candy Maze Game UI Sprite Sheet_29: -583067891
+      Colourful Candy Maze Game UI Sprite Sheet_3: 5816909772136948633
+      Colourful Candy Maze Game UI Sprite Sheet_30: 1744563258
+      Colourful Candy Maze Game UI Sprite Sheet_31: 91169799
+      Colourful Candy Maze Game UI Sprite Sheet_32: -1283368576
+      Colourful Candy Maze Game UI Sprite Sheet_33: 144534572
+      Colourful Candy Maze Game UI Sprite Sheet_34: 240509679
+      Colourful Candy Maze Game UI Sprite Sheet_35: -2112454258
+      Colourful Candy Maze Game UI Sprite Sheet_36: -917242808
+      Colourful Candy Maze Game UI Sprite Sheet_37: 476729582
+      Colourful Candy Maze Game UI Sprite Sheet_38: 598260520
+      Colourful Candy Maze Game UI Sprite Sheet_39: -1874807537
+      Colourful Candy Maze Game UI Sprite Sheet_4: 1443521170517105152
+      Colourful Candy Maze Game UI Sprite Sheet_40: -1604790234
+      Colourful Candy Maze Game UI Sprite Sheet_41: -1289378108
+      Colourful Candy Maze Game UI Sprite Sheet_42: 345899565
+      Colourful Candy Maze Game UI Sprite Sheet_43: -1704470425
+      Colourful Candy Maze Game UI Sprite Sheet_44: -849178703
+      Colourful Candy Maze Game UI Sprite Sheet_45: -2140733770
+      Colourful Candy Maze Game UI Sprite Sheet_46: 1489623055
+      Colourful Candy Maze Game UI Sprite Sheet_47: 1342668389
+      Colourful Candy Maze Game UI Sprite Sheet_48: 586998343
+      Colourful Candy Maze Game UI Sprite Sheet_49: -1219987133
+      Colourful Candy Maze Game UI Sprite Sheet_5: 4242603322641643083
+      Colourful Candy Maze Game UI Sprite Sheet_50: -407493382
+      Colourful Candy Maze Game UI Sprite Sheet_51: 650806898
+      Colourful Candy Maze Game UI Sprite Sheet_6: 3548633230040125671
+      Colourful Candy Maze Game UI Sprite Sheet_7: 4564789365706847208
+      Colourful Candy Maze Game UI Sprite Sheet_8: 5244178521285406820
+      Colourful Candy Maze Game UI Sprite Sheet_9: -2943770155447021739
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
