@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
 {
     [Header("References")]
     public LevelGenerator levelGenerator;
+    public CollectableManager collectableManager;
 
     [Header("Game Settings")]
     public int maxLives = 3;
@@ -48,6 +49,11 @@ public class GameManager : MonoBehaviour
         {
             levelGenerator.GenerateSolvableLevel(currentLevel);
         }
+
+        if (collectableManager != null)
+        {
+            collectableManager.SpawnCollectablesForLevel(activeArrows);
+        }
     }
 
     public void RegisterArrow(Arrow arrow)
@@ -71,8 +77,19 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void AddLife(int amount = 1)
+    {
+        currentLives = Mathf.Min(currentLives + amount, maxLives);
+        UpdateLivesUI();
+    }
+
     public void OnArrowRemoved(Arrow arrow)
     {
+        if (collectableManager != null)
+        {
+            collectableManager.CollectFromArrow(arrow);
+        }
+
         activeArrows.Remove(arrow);
 
         if (activeArrows.Count == 0 && IsGameplayActive)
