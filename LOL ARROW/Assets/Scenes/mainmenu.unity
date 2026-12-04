@@ -1309,6 +1309,70 @@ MonoBehaviour:
   visibilityCheckInterval: 0.2
   cullDistantWorldCanvas: 1
   worldCanvasMaxDistance: 45
+--- !u!1 &1176124193
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1176124195}
+  - component: {fileID: 1176124194}
+  m_Layer: 0
+  m_Name: BezelEffect
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1176124194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176124193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cf51145a6c6e17448b6f4218340874e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IntelligenceBezel
+  baseThicknessPercent: 0.045
+  cornerRadiusPercent: 0.085
+  perimeterSegments: 200
+  masterOpacity: 0.95
+  palette:
+  - {r: 0.05, g: 0.78, b: 1, a: 1}
+  - {r: 0.28, g: 0.42, b: 1, a: 1}
+  - {r: 0.68, g: 0.25, b: 1, a: 1}
+  - {r: 1, g: 0.22, b: 0.65, a: 1}
+  - {r: 1, g: 0.48, b: 0.25, a: 1}
+  - {r: 0.98, g: 0.35, b: 0.82, a: 1}
+  colorFlowSpeed: 0.28
+  idleBreathingAmount: 0.18
+  idleBreathingSpeed: 2.2
+  touchWaveAmplitude: 1.35
+  waveTravelSpeed: 0.65
+  waveDecayRate: 1.6
+  waveWidth: 0.085
+  holdSwellStrength: 1.15
+  canvasSortingOrder: 9999
+--- !u!4 &1176124195
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1176124193}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 574.8878, y: 1555.1147, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1413559613
 GameObject:
   m_ObjectHideFlags: 0
@@ -2019,3 +2083,4 @@ SceneRoots:
   - {fileID: 1413559616}
   - {fileID: 390589109}
   - {fileID: 745377134}
+  - {fileID: 1176124195}
