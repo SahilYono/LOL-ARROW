@@ -3,23 +3,40 @@ using UnityEngine;
 
 public class LevelGenerator : MonoBehaviour
 {
+    public enum DifficultyTier
+    {
+        Easy,
+        Medium,
+        Hard,
+        ExtraHard
+    }
+
     [Header("References")]
     public GridManager gridManager;
     public GameManager gameManager;
     public GameObject arrowPrefab;
 
     [Header("Grid Size")]
-    public int gridWidth = 5;
-    public int gridHeight = 7;
+    public int easySquareSize = 5;
+    public int defaultGridWidth = 5;
+    public int defaultGridHeight = 7;
     public float spacing = 1.2f;
 
-    [Header("Difficulty")]
-    [Range(1, 10)] public int difficultyLevel = 1;
+    [Header("Tail Settings")]
     public int minTailSegments = 1;
     public int maxTailSegments = 3;
 
-    [Header("Shapes")]
+    [Header("Seed Settings")]
+    [Tooltip("Change this number if you ever want to reshuffle all levels globally.")]
+    public int globalSeedOffset = 1001;
+
+    [Header("Shapes (Used from Level 11+)")]
     public List<LevelShapeData> availableShapes;
+
+    public DifficultyTier CurrentDifficulty { get; private set; } = DifficultyTier.Easy;
+
+    private int gridWidth;
+    private int gridHeight;
 
     private struct ArrowBlueprint
     {
@@ -27,22 +44,47 @@ public class LevelGenerator : MonoBehaviour
         public Arrow.Direction direction;
     }
 
+    public DifficultyTier GetDifficultyForLevel(int levelNumber)
+    {
+        if (levelNumber <= 10) return DifficultyTier.Easy;
+        if (levelNumber <= 50) return DifficultyTier.Medium;
+        if (levelNumber <= 100) return DifficultyTier.Hard;
+        return DifficultyTier.ExtraHard;
+    }
+
     public void GenerateSolvableLevel(int levelNumber = 1)
     {
         ClearExistingArrows();
 
+        // Deterministic RNG locked to this levelNumber
+        int levelSeed = (levelNumber * 73856093) ^ globalSeedOffset;
+        System.Random rng = new System.Random(levelSeed);
+
+        CurrentDifficulty = GetDifficultyForLevel(levelNumber);
         bool[,] validMask = null;
 
-        if (availableShapes != null && availableShapes.Count > 0)
+        if (CurrentDifficulty == DifficultyTier.Easy)
         {
-            // Cycle through shapes based on level number (or pick Random.Range)
-            LevelShapeData selectedShape = availableShapes[(levelNumber - 1) % availableShapes.Count];
+            // Simple square puzzle for Easy levels (1-10)
+            gridWidth = easySquareSize;
+            gridHeight = easySquareSize;
+        }
+        else if (availableShapes != null && availableShapes.Count > 0)
+        {
+            // Pick a random shape for Medium, Hard, and Extra Hard (repeats naturally)
+            int shapeIndex = rng.Next(0, availableShapes.Count);
+            LevelShapeData selectedShape = availableShapes[shapeIndex];
             validMask = selectedShape.GetValidMask(out gridWidth, out gridHeight);
+        }
+        else
+        {
+            gridWidth = defaultGridWidth;
+            gridHeight = defaultGridHeight;
         }
 
         gridManager.InitializeGrid(gridWidth, gridHeight, spacing, validMask);
 
-        List<ArrowBlueprint> validBlueprints = BuildGuaranteedSolvableLayout(validMask);
+        List<ArrowBlueprint> validBlueprints = BuildGuaranteedSolvableLayout(validMask, levelNumber, CurrentDifficulty, rng);
 
         foreach (var bp in validBlueprints)
         {
@@ -55,7 +97,7 @@ public class LevelGenerator : MonoBehaviour
         }
     }
 
-    private List<ArrowBlueprint> BuildGuaranteedSolvableLayout(bool[,] validMask)
+    private List<ArrowBlueprint> BuildGuaranteedSolvableLayout(bool[,] validMask, int levelNumber, DifficultyTier tier, System.Random rng)
     {
         bool[,] occupied = new bool[gridWidth, gridHeight];
         List<ArrowBlueprint> blueprints = new List<ArrowBlueprint>();
@@ -72,39 +114,29 @@ public class LevelGenerator : MonoBehaviour
                 }
                 else
                 {
-                    // Block out void cells so snakes never spawn or grow into them
                     occupied[x, y] = true;
                 }
             }
         }
 
-        float t = Mathf.InverseLerp(1f, 10f, difficultyLevel);
+        GetTierParameters(levelNumber, tier, out float fillRatio, out int dynamicMaxTail);
 
-        // Use valid cell count instead of gridWidth * gridHeight so shapes pack properly
         int validCellCount = allCells.Count;
-        float fillRatio = Mathf.Lerp(0.35f, 0.70f, t);
         int targetCount = Mathf.Max(4, Mathf.RoundToInt(validCellCount * fillRatio));
-        int dynamicMaxTail = Mathf.RoundToInt(Mathf.Lerp(minTailSegments + 1, maxTailSegments + 2, t));
-
-
-        for (int x = 0; x < gridWidth; x++)
-            for (int y = 0; y < gridHeight; y++)
-                allCells.Add(new Vector2Int(x, y));
 
         for (int pass = 0; pass < 2; pass++)
         {
-            SortCellsCenterOut(allCells);
+            SortCellsCenterOut(allCells, rng);
 
             foreach (var startCell in allCells)
             {
                 if (blueprints.Count >= targetCount) break;
                 if (occupied[startCell.x, startCell.y]) continue;
 
-                // 1. Grow a non-overlapping snake path
                 List<Vector2Int> path = new List<Vector2Int> { startCell };
                 occupied[startCell.x, startCell.y] = true;
 
-                int desiredTailLength = Random.Range(minTailSegments, dynamicMaxTail + 1);
+                int desiredTailLength = rng.Next(minTailSegments, dynamicMaxTail + 1);
                 Vector2Int current = startCell;
 
                 for (int s = 0; s < desiredTailLength; s++)
@@ -112,60 +144,88 @@ public class LevelGenerator : MonoBehaviour
                     List<Vector2Int> neighbors = GetEmptyNeighbors(current, occupied);
                     if (neighbors.Count == 0) break;
 
-                    Vector2Int next = neighbors[Random.Range(0, neighbors.Count)];
+                    Vector2Int next = neighbors[rng.Next(0, neighbors.Count)];
                     path.Add(next);
                     occupied[next.x, next.y] = true;
                     current = next;
                 }
 
-                // Reject if too short
                 if (path.Count - 1 < minTailSegments)
                 {
                     FreeCells(path, occupied);
                     continue;
                 }
 
-                // 2. Try adding the snake as-is
-                if (TryAddIfSolvable(path, blueprints))
+                if (TryAddIfSolvable(path, blueprints, rng))
                 {
                     continue;
                 }
 
-                // 3. If it caused a deadlock, try reversing head & tail
                 List<Vector2Int> reversedPath = new List<Vector2Int>(path);
                 reversedPath.Reverse();
 
-                if (TryAddIfSolvable(reversedPath, blueprints))
+                if (TryAddIfSolvable(reversedPath, blueprints, rng))
                 {
                     continue;
                 }
 
-                // 4. Neither orientation is solvable — undo and move on
                 FreeCells(path, occupied);
             }
         }
 
         return blueprints;
     }
-    private void SortCellsCenterOut(List<Vector2Int> cells)
+
+    private void GetTierParameters(int levelNumber, DifficultyTier tier, out float fillRatio, out int dynamicMaxTail)
+    {
+        switch (tier)
+        {
+            case DifficultyTier.Easy:
+                float easyT = Mathf.InverseLerp(1f, 10f, levelNumber);
+                fillRatio = Mathf.Lerp(0.30f, 0.42f, easyT);
+                dynamicMaxTail = Mathf.Max(minTailSegments + 1, maxTailSegments);
+                break;
+
+            case DifficultyTier.Medium:
+                float medT = Mathf.InverseLerp(11f, 50f, levelNumber);
+                fillRatio = Mathf.Lerp(0.42f, 0.55f, medT);
+                dynamicMaxTail = maxTailSegments + 1;
+                break;
+
+            case DifficultyTier.Hard:
+                float hardT = Mathf.InverseLerp(51f, 100f, levelNumber);
+                fillRatio = Mathf.Lerp(0.55f, 0.65f, hardT);
+                dynamicMaxTail = maxTailSegments + 2;
+                break;
+
+            case DifficultyTier.ExtraHard:
+            default:
+                float extraT = Mathf.InverseLerp(101f, 150f, levelNumber);
+                fillRatio = Mathf.Lerp(0.65f, 0.75f, extraT);
+                dynamicMaxTail = maxTailSegments + 3;
+                break;
+        }
+    }
+
+    private void SortCellsCenterOut(List<Vector2Int> cells, System.Random rng)
     {
         Vector2 center = new Vector2((gridWidth - 1) * 0.5f, (gridHeight - 1) * 0.5f);
 
-        // Precompute distance + small random jitter so every level has a unique cluster shape
         Dictionary<Vector2Int, float> scores = new Dictionary<Vector2Int, float>(cells.Count);
         foreach (var c in cells)
         {
             float dist = Vector2.Distance(c, center);
-            scores[c] = dist + Random.Range(0f, 1.5f);
+            float jitter = (float)rng.NextDouble() * 1.5f;
+            scores[c] = dist + jitter;
         }
 
         cells.Sort((a, b) => scores[a].CompareTo(scores[b]));
     }
-    private bool TryAddIfSolvable(List<Vector2Int> path, List<ArrowBlueprint> blueprints)
-    {
-        Arrow.Direction dir = PickValidDirection(path);
 
-        // Prevent a curled snake from pointing directly into its own body
+    private bool TryAddIfSolvable(List<Vector2Int> path, List<ArrowBlueprint> blueprints, System.Random rng)
+    {
+        Arrow.Direction dir = PickValidDirection(path, rng);
+
         if (PointsIntoOwnBody(path, dir))
             return false;
 
@@ -177,7 +237,6 @@ public class LevelGenerator : MonoBehaviour
             return true;
         }
 
-        // Revert if adding this snake created a deadlock
         blueprints.RemoveAt(blueprints.Count - 1);
         return false;
     }
@@ -203,7 +262,7 @@ public class LevelGenerator : MonoBehaviour
             occupied[c.x, c.y] = false;
     }
 
-    private Arrow.Direction PickValidDirection(List<Vector2Int> path)
+    private Arrow.Direction PickValidDirection(List<Vector2Int> path, System.Random rng)
     {
         if (path.Count > 1)
         {
@@ -215,12 +274,9 @@ public class LevelGenerator : MonoBehaviour
             if (forward == Vector2Int.right) return Arrow.Direction.Right;
         }
 
-        return (Arrow.Direction)Random.Range(0, 4);
+        return (Arrow.Direction)rng.Next(0, 4);
     }
 
-    /// <summary>
-    /// Simulates solving the puzzle. Returns true only if every arrow can be removed.
-    /// </summary>
     private bool IsLayoutSolvable(List<ArrowBlueprint> blueprints)
     {
         int[,] simGrid = new int[gridWidth, gridHeight];
@@ -299,13 +355,4 @@ public class LevelGenerator : MonoBehaviour
             Destroy(transform.GetChild(i).gameObject);
         }
     }
-
-    /*private void ShuffleList<T>(List<T> list)
-    {
-        for (int i = 0; i < list.Count; i++)
-        {
-            int r = Random.Range(i, list.Count);
-            (list[i], list[r]) = (list[r], list[i]);
-        }
-    }*/
 }
