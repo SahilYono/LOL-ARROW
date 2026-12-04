@@ -133,6 +133,10 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+    public void MainmenuScene()
+    {
+        SceneManager.LoadScene("mainmenu");
+    }
 
     public void LoadNextLevel()
     {
