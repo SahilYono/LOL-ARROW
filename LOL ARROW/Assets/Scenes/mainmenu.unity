@@ -1309,6 +1309,57 @@ MonoBehaviour:
   visibilityCheckInterval: 0.2
   cullDistantWorldCanvas: 1
   worldCanvasMaxDistance: 45
+--- !u!1 &1106788211
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1106788213}
+  - component: {fileID: 1106788212}
+  m_Layer: 0
+  m_Name: anylatics
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1106788212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1106788211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5783baf791262f44c81a553239bf1d54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalAnalytics.AnalyticsManager
+  analyticsEnabled: 1
+  persistAcrossScenes: 1
+  useRichTextColors: 1
+  showTimestamps: 1
+  showSessionId: 0
+  heartbeatEnabled: 0
+  heartbeatSeconds: 60
+--- !u!4 &1106788213
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1106788211}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 533.6766, y: 768.19543, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1176124193
 GameObject:
   m_ObjectHideFlags: 0
@@ -2252,3 +2303,4 @@ SceneRoots:
   - {fileID: 745377134}
   - {fileID: 1176124195}
   - {fileID: 2085895590}
+  - {fileID: 1106788213}
